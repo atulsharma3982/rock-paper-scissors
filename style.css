@@ -1,31 +1,23 @@
 @import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,300..900;1,300..900&display=swap');
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     font-family: "Rubik", sans-serif;
     font-size: 1.125rem;
     color: #DAB785;
+    z-index: 10;
 }
 
-body{
+body {
     /* background: linear-gradient(to top left, rgb(21, 255, 0) 50%, rgb(250, 250, 250)); */
     background-color: #031D44;
     height: 85vh;
+    position: relative;
 }
 
-.main{
-    background-color: #04395E;
-    border-radius: 10px;
-    padding: 40px 30px;
-    width: 360px;
-    height: 360px;
-    margin: auto ;
-    margin-top: 10vh;
-}
-
-main .game{
+main .game {
     border-radius: 10px;
     padding: 16px 36px;
     width: 360px;
@@ -33,75 +25,137 @@ main .game{
     margin: auto;
     margin-top: 5vh;
     background-color: #04395E;
-    
+
 }
 
-main .game div{
+main .game div {
     display: flex;
     gap: 5px;
 }
-main .game div input{
+
+main .game div input {
     width: 64px;
     background: transparent;
     border: 2px solid;
-    border-radius: 5px;
+    border-radius: 8px;
+    padding: 0px 4px;
 }
 
-main .game div input:active{
+main .game div input:active {
     outline: none;
     border: none;
 }
-main .game div input:focus-within{
+
+main .game div input:focus-within {
     outline: none;
     /* border: none; */
 }
 
-main .game button{
+.game div input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+.game div input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    margin: 0;
+}
+
+main .game button,.restart {
     margin-top: 8px;
     background-color: #031D44;
     padding: 8px 16px;
     border-radius: 10px;
     border: none;
 }
-main .game button:hover{
+
+main .game button:hover,.restart:hover {
     scale: 1.1;
     border: 3px solid;
     cursor: pointer;
 }
 
 
-main .game h1{
+main .game h1 {
     font-size: 1.5rem;
     margin-bottom: 16px;
     border-bottom: 5px solid;
 }
 
 .main {
+    background-color: #04395E;
+    border-radius: 10px;
+    padding: 40px 30px;
+    width: 360px;
+    height: 360px;
+    margin: auto;
+    margin-top: 10vh;
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.main .result{
-    margin: 8px 0;
-    text-align: center;
+.finalResult{
+    background-color: #04395E;
+    border-radius: 10px;
+    padding: 40px 30px;
+    width: 520px;
+    height:180px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 12;
 }
 
-.main .choice{
+.finalResult p{
+    height: 16px;
+}
+
+.restart{
+    position: absolute;
+    z-index: 12;
+    left: 50%;
+    bottom:28%;
+    transform: translateX(-50%);
+}
+
+.overlay{
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(4px);
+    position: fixed;
+    top: 0;
+    z-index: 11;
+}
+
+.main .result {
+    margin: 8px 0;
+    text-align: center;
+    height: 36px;
+}
+
+.main .choice {
     display: flex;
     gap: 10px;
 }
 
-.main .choice button{
+.main .choice button {
     font-size: 0.75em;
     width: 92px;
     height: 80px;
     background-color: #031D44;
     color: #DAB785;
     border: none;
-    border-radius: 15px;
+    border-radius: 12px;
 }
-.main .choice button:hover{
+
+.main .choice button:hover {
     scale: 1.1;
     border: 3px solid color-mix(in srgb, rgb(0, 153, 255) 50%, blue 50%);
     box-shadow: 0px 0px 8px 4px #004dff;
