@@ -6,6 +6,7 @@
     box-sizing: border-box;
     font-family: "Rubik", sans-serif;
     font-size: 1.125rem;
+    color: #DAB785;
 }
 
 body{
@@ -16,27 +17,72 @@ body{
 
 .main{
     background-color: #04395E;
-    color: #DAB785;
     border-radius: 10px;
     padding: 40px 30px;
     width: 360px;
     height: 360px;
     margin: auto ;
-    margin-top: 15vh;
+    margin-top: 10vh;
 }
-.main h1{
+
+main .game{
+    border-radius: 10px;
+    padding: 16px 36px;
+    width: 360px;
+    height: 160px;
+    margin: auto;
+    margin-top: 5vh;
+    background-color: #04395E;
+    
+}
+
+main .game div{
+    display: flex;
+    gap: 5px;
+}
+main .game div input{
+    width: 64px;
+    background: transparent;
+    border: 2px solid;
+    border-radius: 5px;
+}
+
+main .game div input:active{
+    outline: none;
+    border: none;
+}
+main .game div input:focus-within{
+    outline: none;
+    /* border: none; */
+}
+
+main .game button{
+    margin-top: 8px;
+    background-color: #031D44;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: none;
+}
+main .game button:hover{
+    scale: 1.1;
+    border: 3px solid;
+    cursor: pointer;
+}
+
+
+main .game h1{
     font-size: 1.5rem;
     margin-bottom: 16px;
     border-bottom: 5px solid;
 }
 
-.main section{
+.main {
     display: flex;
     flex-direction: column;
     gap: 12px;
 }
 
-.main section .result{
+.main .result{
     margin: 8px 0;
     text-align: center;
 }
